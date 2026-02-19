@@ -1,22 +1,11 @@
 /**
  * AI API 代理 + 日志系统 v6.0
- * 功能：API 代理 + 日志记录 + 管理面板 + R2 图片存储
- * 作者：OpenClaw
- * GitHub: https://github.com/your-repo/cf-chatgpt-proxy
+ * 新增：R2 图片存储支持
  */
 
-// 从环境变量读取配置
 const UPSTREAM_API = typeof UPSTREAM !== 'undefined' ? UPSTREAM : (typeof env !== 'undefined' && env.UPSTREAM) || 'https://api.openai.com';
 const ADMIN_PATH = '/admin';
 const DEFAULT_RATE_LIMIT = 60;
-
-// 获取站点 URL（用于生成图片链接）
-function getSiteUrl(request, env) {
-    // 优先使用环境变量配置
-    if (env.SITE_URL) return env.SITE_URL;
-    // 否则从请求中获取
-    return new URL(request.url).origin;
-}
 
 // ============ 图片处理 ============
 async function uploadImageToR2(imageUrl, env, sessionId) {
@@ -662,6 +651,15 @@ function extractOutputText(data) {
 // ============ 数据库操作 ============
 async function checkRateLimit(db, ip, defaultLimit) {
     try {
+        // 确保表存在
+        await db.prepare(`
+            CREATE TABLE IF NOT EXISTS rate_limits (
+                ip_address TEXT PRIMARY KEY,
+                request_count INTEGER DEFAULT 0,
+                window_start DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        `).run();
+
         // 优先检查单IP自定义限制
         let limit = defaultLimit;
         try {
@@ -687,6 +685,7 @@ async function checkRateLimit(db, ip, defaultLimit) {
         }
         return { allowed: true, limit, current: result?.request_count || 0 };
     } catch (e) {
+        console.error('Rate limit check error:', e);
         return { allowed: true };
     }
 }
