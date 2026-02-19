@@ -1,0 +1,25 @@
+{
+  "name": "cf-chatgpt-proxy",
+  "version": "6.0.0",
+  "description": "AI API Proxy with logging, admin panel, and R2 image storage for Cloudflare Workers",
+  "main": "src/worker.js",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "tail": "wrangler tail"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "api-proxy",
+    "chatgpt",
+    "claude",
+    "ai",
+    "logging"
+  ],
+  "author": "OpenClaw",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

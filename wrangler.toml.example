@@ -1,0 +1,36 @@
+# Cloudflare Workers 配置文件
+# 复制此文件为 wrangler.toml 并填入你的配置
+
+name = "chatgpt-proxy"
+main = "src/worker.js"
+compatibility_date = "2024-01-01"
+
+# 账户 ID（在 Cloudflare Dashboard 右侧可找到）
+# account_id = "your-account-id"
+
+# 环境变量（敏感信息请使用 secrets）
+[vars]
+# 管理员密码（建议使用 wrangler secret put ADMIN_PASSWORD 设置）
+# ADMIN_PASSWORD = "your-admin-password"
+
+# 上游 API 地址（你的 AI API 提供商）
+# UPSTREAM = "https://api.openai.com"
+
+# 站点 URL（用于生成图片链接，设置为你的 Worker 域名或自定义域名）
+# SITE_URL = "https://your-worker.your-subdomain.workers.dev"
+
+# D1 数据库绑定（用于存储日志）
+[[d1_databases]]
+binding = "DB"
+database_name = "chatgpt-logs"
+database_id = "your-database-id"
+
+# R2 存储桶绑定（用于存储图片）
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "chatgpt-images"
+
+# 触发器/路由（可选，用于自定义域名）
+# [[routes]]
+# pattern = "api.yourdomain.com/*"
+# zone_name = "yourdomain.com"
